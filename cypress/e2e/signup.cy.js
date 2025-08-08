@@ -22,13 +22,32 @@ cy.url().should('include', '/auth/sign-up');
  cy.get('.logout-btn').click();
  
 })
-it('visit to admin and accept company',()=>{  // we are using it block in case we are redirecting to other link 
+it.only('visit to admin and accept company',()=>{  // we are using it block in case we are redirecting to other link 
 
     cy.visit('https://pdf-qa-admin.valortech.co.mz/'); 
   cy.get('#email').type('admin@volartech.co');
  cy.get('#password').type('Test@1234');
  cy.get('.css-8i4dsq > .MuiButtonBase-root').click();
+ //no of row and columns confirmation 
+ cy.get("table[class='MuiTable-root css-1owb465']>tbody>tr").should('have.length','4');
+ cy.get("table[class='MuiTable-root css-1owb465']>thead>tr>th").should('have.length','5');
+ // check specific data from row 
+ cy.get("table[class='MuiTable-root css-1owb465']>tbody>tr:nth-child(2)>td:nth-child(1)").contains("ZAaApta Tech");
+ 
+//read all row and columns data from here 
+cy.get("table[class='MuiTable-root css-1owb465']>tbody>tr")
+.each(($row,index,$rows) =>{
 
+cy.wrap($row).within(()=>{
+ cy.get("td").each(($col,index,$cols)=>{
+    cy.log($col.text()); 
+    
+ })
+
+})
+
+}
+)
 })
 })
 
